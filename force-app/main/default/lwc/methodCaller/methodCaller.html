@@ -1,0 +1,37 @@
+<template>
+    <lightning-card title="Call Methods on Child Components">
+        <div class="slds-p-around_medium">
+
+            <c-video-player video-url={video}></c-video-player>
+
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Play"
+                    onclick={handlePlay}
+                    variant="brand">
+                </lightning-button>
+
+                <lightning-button
+                    class="slds-m-left_small"
+                    label="Pause"
+                    onclick={handlePause}
+                    variant="neutral">
+                </lightning-button>
+
+                <lightning-button
+                    class="slds-m-left_small"
+                    label="Ver estado"
+                    onclick={handleCheckStatus}
+                    variant="success">
+                </lightning-button>
+            </div>
+
+            <template if:true={message}>
+                <p class="slds-m-top_medium">
+                    {message}
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="Crear Cuenta" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                label="Nombre de la cuenta"
+                name="name"
+                value={name}
+                onchange={handleChange}
+                required>
+            </lightning-input>
+
+            <lightning-input
+                label="Teléfono"
+                name="phone"
+                value={phone}
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-input
+                label="Sitio web"
+                name="website"
+                value={website}
+                onchange={handleChange}>
+            </lightning-input>
+
+            <lightning-combobox
+                label="Industria"
+                name="industry"
+                value={industry}
+                placeholder="Selecciona una industria"
+                options={industryOptions}
+                onchange={handleChange}>
+            </lightning-combobox>
+
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Crear cuenta"
+                    variant="brand"
+                    onclick={handleCreateAccount}>
+                </lightning-button>
+            </div>
+
+            <template if:true={successMessage}>
+                <p class="slds-text-color_success slds-m-top_medium">
+                    {successMessage}
+                </p>
+            </template>
+
+            <template if:true={errorMessage}>
+                <p class="slds-text-color_error slds-m-top_medium">
+                    {errorMessage}
+                </p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
